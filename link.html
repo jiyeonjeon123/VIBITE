@@ -1,0 +1,27 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>초대 링크 만들기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#001317;font:15px/1.5 "Pretendard",system-ui,sans-serif;letter-spacing:-.02em;display:flex;justify-content:center}
+main{width:100%;max-width:430px;padding:max(40px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom))}
+h1{font-size:24px;line-height:28px;font-weight:700;margin:0 0 6px}p{margin:0 0 24px;color:#6E7373;font-size:13px}
+textarea{width:100%;height:150px;border:0;border-bottom:1.5px solid #E1E3E3;padding:10px 0;font:500 18px/1.6 "Pretendard",system-ui,sans-serif;letter-spacing:-.02em;color:#001317;outline:none;resize:none;border-radius:0;background:none}
+textarea:focus{border-bottom-color:#001317}textarea::placeholder{color:#C9CBCB}
+.go{height:56px;margin:20px 0 28px;width:100%;padding:18px;border:0;border-radius:40px;background:#262626;color:#fff;font:700 16px/1 "Pretendard",system-ui,sans-serif;letter-spacing:-.02em;cursor:pointer}
+.go:disabled{background:#EBEBEB;color:#9A9E9E}
+ul{list-style:none;padding:0;margin:0}li{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #F1F1F1}
+li div{flex:1;min-width:0}li b{display:block;font-size:15px;font-weight:600}li code{display:block;font:12px/1.4 "Pretendard",system-ui,sans-serif;color:#9A9E9E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+li button{flex:none;padding:9px 14px;border:0;border-radius:999px;background:#F1F1F1;color:#001317;font:600 13px/1 "Pretendard",system-ui,sans-serif;cursor:pointer}
+li button.ok{background:#001317;color:#fff}
+.all{display:none;margin-top:16px;width:100%;padding:14px;border:1.5px solid #E1E3E3;border-radius:12px;background:#fff;color:#001317;font:600 14px/1 "Pretendard",system-ui,sans-serif;cursor:pointer}
+</style>
+<main><h1>초대 링크 만들기</h1><p>이름을 한 줄에 하나씩 적어 주세요.</p>
+<textarea id="t" placeholder="김교수&#10;박선배"></textarea>
+<button class="go" id="go" disabled>링크 만들기</button><ul id="l"></ul><button class="all" id="all">전체 복사</button></main>
+<script>
+const enc=n=>btoa(unescape(encodeURIComponent(n))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const base=location.origin+location.pathname.replace(/[^\/]*$/,'');
+const copy=s=>{try{navigator.clipboard.writeText(s)}catch(e){const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove();}};
+let rows=[];t.oninput=()=>{go.disabled=!t.value.trim();};
+go.onclick=()=>{l.innerHTML='';rows=[];for(const n of t.value.split('\n').map(s=>s.trim().slice(0,20)).filter(Boolean)){const u=base+'?c='+enc(n);rows.push(n+'\t'+u);const li=document.createElement('li');li.innerHTML='<div><b></b><code></code></div><button>복사</button>';li.querySelector('b').textContent=n;li.querySelector('code').textContent=u;const b=li.querySelector('button');b.onclick=()=>{copy(u);b.textContent='복사됨';b.classList.add('ok');};l.append(li);}all.style.display=rows.length>1?'block':'none';};
+all.onclick=()=>{copy(rows.join('\n'));all.textContent='전체 복사됨';};
+</script>
