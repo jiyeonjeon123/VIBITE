@@ -760,10 +760,7 @@ const seg=location.pathname.split('/').filter(Boolean).pop()||'';
 const segs=location.pathname.split('/').filter(Boolean);const pseg=(/\./.test(seg)||(/github\.io$/.test(location.hostname)&&segs.length<2))?'':seg;const code=q.get('c')||location.hash.slice(1)||pseg;
 const name=q.get('n')||(code?dec(code):null);
 const enc=n=>btoa(unescape(encodeURIComponent(n))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-if(name){$('iName').textContent=name.slice(0,20);window.__nm=1;setTimeout(()=>{try{__setF(0);}catch(e){}},6550);setTimeout(()=>window.__tipGo&&__tipGo(),6950);}else{$('gate').hidden=false;const gi=$('gIn'),gb=$('gOk');
-  gi.addEventListener('input',()=>{gb.disabled=!gi.value.trim();});
-  const go2=()=>{const v=gi.value.trim().slice(0,20);if(!v)return;$('iName').textContent=v;$('gate').classList.add('out');window.__hap&&__hap(10);window.__visMain&&__visMain();setTimeout(()=>{$('gate').hidden=true;try{__setF(0);}catch(e){}window.__tipGo&&__tipGo();},500);try{if(location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+'?c='+enc(v));}catch(e){}};
-  gb.onclick=go2;gi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go2();}});}
+if(name){$('iName').textContent=name.slice(0,20);window.__nm=1;setTimeout(()=>{try{__setF(0);}catch(e){}},6550);setTimeout(()=>window.__tipGo&&__tipGo(),6950);}else{const w=document.querySelector('.who');if(w)w.style.display='none';setTimeout(()=>{try{__setF(0);}catch(e){}},6550);setTimeout(()=>window.__tipGo&&__tipGo(),6950);}
 $('iMap').onclick=()=>$('msheet').classList.add('on');$('mx').onclick=()=>$('msheet').classList.remove('on');$('msheet').onclick=e=>{if(e.target.id==='msheet')$('msheet').classList.remove('on');};
 const hapEl=(()=>{try{const l=document.createElement('label');l.style.cssText='position:fixed;left:-99px;opacity:0;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.body.appendChild(l);return l;}catch(e){return null}})();
 window.__hap=(ms)=>{try{if(navigator.vibrate){navigator.vibrate(ms||10);return;}}catch(e){}try{hapEl&&hapEl.click();}catch(e){}};
