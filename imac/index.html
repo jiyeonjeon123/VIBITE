@@ -844,7 +844,7 @@ syncHard();
 
 // ===== 젤리 쌓기: 떨어지는 알(과 바로 아래 한 알)만 소프트바디로 계산하고, 그 아래는 굳혀 받침으로 씀 =====
 const GMETA=[{g:'JAZZ',bpm:138},{g:'CLASSICAL',bpm:66},{g:'POP',bpm:112},{g:'HOUSE',bpm:124},{g:'HIP-HOP',bpm:88}];
-const GTOTAL=15,GAMP=30,HOVER=24;window.__gEnd=()=>{if(gRunning&&!ending&&!endT)endT=performance.now()+300;};window.__gOn=()=>gRunning;
+const GTOTAL=99999,GAMP=30,HOVER=24;window.__gEnd=()=>{if(gRunning&&!ending&&!endT)endT=performance.now()+300;};window.__gOn=()=>gRunning;
 let gk=0;
 firm=.75;damp=.72;SHU.uFirm.value=firm;
 const FROZ=[];let act=[],hover=null,gRunning=false;
@@ -902,17 +902,17 @@ function gStart(){document.documentElement.classList.remove('g-end');setBg(windo
  clearAll();tries=nP=nG=nB=nM=streak=pst=maxC=score=0;results=[];sway=swayV=0;towerTop=PL.y;topX=0;topZ=0;endT=0;ending=0;axisX=0;axisZ=0;view.yaw=-.35;melI=0;mileI=0;
  gRunning=true;songT0=AC.currentTime+.4;nextBeat=songT0;beatIdx=0;spawnHover();ui();$g('gstart').hidden=true;$g('gend').hidden=true;}
 function spawnHover(){hover=newJelly();hover.born=performance.now();placeHover(true);}
-function moverX(){const t=AC?AC.currentTime-songT0:0;return topX+GAMP*Math.sin(Math.PI*t/CHEW);}
+function moverX(){const t=AC?AC.currentTime-songT0:0;return topX+(GAMP+Math.min(30,5*Math.floor(tries/3)))*Math.sin(Math.PI*t/CHEW);}
 let PB=0,PC=0;function placeHover(first){const x=gRunning?moverX():topX;hover.body.place(x,towerTop+HOVER+2.4*PB,topZ,hover.ry,0,0);hover.body.land=0;hover.body.awake=false;skin(hover);}
 function chew(){if(!gRunning||!hover||ending||!AC)return;const t=AC.currentTime-songT0;if(t<COUNT*beatInt-CHEW*.5)return;
  const sc=((t/CHEW)%1+1)%1*CHEW,off=sc<CHEW/2?sc:sc-CHEW,ms=Math.abs(off)*1000;
  const x=window.__gForce!=null?topX+window.__gForce:moverX(),dx=x-topX,sg=Math.sign(dx||off||1);let kind,lx;
- if(window.__gForce!=null){const a=Math.abs(window.__gForce);kind=a<4?'h':a<8?'g':a<12?'b':'m';}else kind=ms<J_MS[0]?'h':ms<J_MS[1]?'g':ms<J_MS[2]?'b':'m';
+ if(window.__gForce!=null){const a=Math.abs(window.__gForce);kind=a<4?'h':a<8?'g':a<12?'b':'m';}else {const _f=Math.max(.3,1-.1*Math.floor(tries/3));kind=ms<J_MS[0]*_f?'h':ms<J_MS[1]*_f?'g':ms<J_MS[2]*_f?'b':'m';}
  // 박을 놓쳐도 떨어뜨리지 않고 삐뚤게 얹음: 어긋난 만큼 옆으로 밀리고 기울어짐, 대신 점수가 적음
  lx=topX+sg*({h:0,g:.4,b:.8,m:1.2}[kind]);const tilt=0;
  while(act.length>=1){const o=act[0];if(o.stay&&!o.frozen)freeze(o);act=act.filter(a=>a!==o);if(!o.stay)removeJ(o);}
  const J=hover;hover=null;J.body.place(lx,towerTop+HOVER*.45,topZ,J.ry,tilt,-40);J.body.land=0;J.body.awake=true;J.body.still=0;W.bodies.push(J.body);act.push(J);
- J.kind=kind;J.dropTop=towerTop;J.dropT=performance.now();J.stay=true;J.checked=false;tries++;results.push(kind);J.ri=results.length-1;
+ J.kind=kind;J.dropTop=towerTop;J.dropT=performance.now();J.stay=true;J.checked=false;tries++;results.push(kind);J.ri=results.length-1;if(kind==='m'&&!endT)endT=performance.now()+1400;
  const late=off>0?'늦게':'일찍';
  if(kind==='h'||kind==='g'){streak++;maxC=Math.max(maxC,streak);}else streak=0;
  if(kind==='h')pst++;else pst=0;
@@ -963,7 +963,7 @@ function gameTick(now){schedule();
   if(!J.gone&&J.nf>40&&(y<J.dropTop-3||(!onTop&&J.nf>200))){J.gone=now;fellOff(J);}
   if(J.gone&&now-J.gone>1300){act=act.filter(a=>a!==J);removeJ(J);}}
  // 떨어진 알이 굴러떨어졌는지(받침보다 낮아졌는지) 확인
- for(const J of act){if(J.checked||!J.stay)continue;if((J.nf||0)>90){J.checked=true;J.body.fit();if(J.body.c[1]<J.dropTop+4){J.stay=false;J.kind='m';const i=J.ri;
+ for(const J of act){if(J.checked||!J.stay)continue;if((J.nf||0)>90){J.checked=true;J.body.fit();if(J.body.c[1]<J.dropTop+4){J.stay=false;J.kind='m';if(gRunning&&!ending&&!endT)endT=performance.now()+900;const i=J.ri;
    if(i>=0&&!J.fell){J.fell=1;const k=results[i];if(k==='h')nP--;else if(k==='g')nG--;else if(k==='b')nB--;else nM--;score-=J.pts||0;results[i]='x';streak=0;judge('앗, 굴렀어요','(너무 기울어 미끄러졌어요)');}ui();}}}
  // 딱 8연속 스냅 애니메이션
  for(const f of FROZ){const s=f.J.snap;if(!s)continue;const k=Math.min(1,(now-s.t0)/420),e=1-Math.pow(1-k,3);f.J.mesh.position.x=s.fx*e;f.J.mesh.position.z=s.fz*e;if(k>=1){f.J.mesh.position.x=s.fx;f.J.mesh.position.z=s.fz;f.J.snap=null;f.J.snapped=true;}}
@@ -1045,7 +1045,7 @@ function eatBite(it,t,kind){
  const J=it.J,off=t-it.at,sg=Math.sign(off)||1,lx=topX+sg*({h:0,g:.6,b:1.2,m:1.8}[kind]),tilt=0;
  while(act.length>=1){const o=act[0];if(o.stay&&!o.frozen)freeze(o);act=act.filter(a=>a!==o);if(!o.stay)removeJ(o);}
  const y=towerTop+.6;J.body.place(lx,y,topZ,J.ry,tilt,0);J.body.land=0;J.body.awake=true;J.body.still=0;W.bodies.push(J.body);act.push(J);
- J.kind=kind;J.dropTop=towerTop;J.dropT=performance.now();J.stay=true;J.checked=false;tries++;results.push(kind);J.ri=results.length-1;
+ J.kind=kind;J.dropTop=towerTop;J.dropT=performance.now();J.stay=true;J.checked=false;tries++;results.push(kind);J.ri=results.length-1;if(kind==='m'&&!endT)endT=performance.now()+1400;
  it.st=1;it.t1=performance.now();it.top=y+12.5;it.lo=towerTop+12.5*(1-(kind==='h'?.46:kind==='g'?.4:.3));
  if(kind==='h'||kind==='g'){streak++;maxC=Math.max(maxC,streak);}else streak=0;
  if(kind==='h')pst++;else pst=0;
@@ -1591,7 +1591,7 @@ html.ex.g-end .exlg{opacity:0}
 </style>
 <script>
 // 12/7 v11: 한 판 = 젤리 15개, 길어도 60초면 끝
-(function(){var R=document.documentElement,t0=0;setInterval(function(){if(R.classList.contains('g-run')&&!R.classList.contains('g-end')){if(!t0)t0=Date.now();if(Date.now()-t0>60000&&window.__gEnd)window.__gEnd();}else t0=0;},500);})();
+(function(){var R=document.documentElement,t0=0;setInterval(function(){if(R.classList.contains('g-run')&&!R.classList.contains('g-end')){if(!t0)t0=Date.now();}else t0=0;},500);})();
 </script>
 <style id="ex-v13">
 /* 12/7 v13: 끝 화면 = 층수 한 줄 + 알약 두 개 */
@@ -1706,3 +1706,13 @@ var R=document.documentElement,pressed=0;
 addEventListener('keydown',function(e){if(R.classList.contains('g-run')&&(e.code==='Space'||e.code==='Enter'))pressed=1;},true);
 addEventListener('pointerdown',function(){if(R.classList.contains('g-run'))pressed=1;},true);
 setInterval(function(){var run=R.classList.contains('g-run'),en=document.getElementById('gend'),end=en&&!en.hidden;if(!run)pressed=0;h.classList.toggle('off',!!(end||(run&&pressed)));var tx=run?'스페이스바를 눌러 젤리를 쌓아보세요':R.classList.contains('ex-g')?'화살표를 눌러 장르를 골라볼까요?':'노래부터 골라볼까요?';if(h.textContent!==tx)h.textContent=tx;},200);})();</script>
+
+<style id="ex-v31">/* 12/8 v31: 끝없이 + 최고 기록 */#exbest{position:fixed;left:0;right:0;top:5vh;text-align:center;font-family:Pretendard,sans-serif;font-size:2.4vh;font-weight:500;letter-spacing:-.02em;color:#8A8A8A;z-index:9;pointer-events:none}#exbest b{font-weight:600;color:#111}#exbest.new b{color:var(--g-flav)}</style>
+<script>(function(){var K='vbImacBest',best=+localStorage.getItem(K)||0,d=document.createElement('div');d.id='exbest';document.body.appendChild(d);
+var R=document.documentElement,lastTx='';
+function cur(){var f=document.getElementById('exf');var n=f?parseInt(f.textContent,10):0;return isNaN(n)?0:n;}
+var beat=0;setInterval(function(){var run=R.classList.contains('g-run'),en=document.getElementById('gend'),end=en&&!en.hidden,c=(run||end)?cur():0;
+ if(!run&&!end)beat=0;if(c>best){best=c;beat=1;try{localStorage.setItem(K,best)}catch(e){}}
+ var tx=beat?'신기록 <b>'+best+'층</b>':best?'최고 기록 <b>'+best+'층</b>':'';
+ if(tx!==lastTx){d.innerHTML=tx;lastTx=tx;}d.classList.toggle('new',!!beat);},200);
+window.__resetBest=function(){best=0;localStorage.removeItem(K);};})();</script>
