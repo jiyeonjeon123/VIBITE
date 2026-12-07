@@ -1705,4 +1705,4 @@ html.ex.ex-g #exsel:not([hidden]){display:flex!important}</style>
 var R=document.documentElement,pressed=0;
 addEventListener('keydown',function(e){if(R.classList.contains('g-run')&&(e.code==='Space'||e.code==='Enter'))pressed=1;},true);
 addEventListener('pointerdown',function(){if(R.classList.contains('g-run'))pressed=1;},true);
-setInterval(function(){var run=R.classList.contains('g-run'),en=document.getElementById('gend'),end=en&&!en.hidden;if(!run)pressed=0;h.classList.toggle('off',!!(end||(run&&pressed)));},200);})();</script>
+setInterval(function(){var run=R.classList.contains('g-run'),en=document.getElementById('gend'),end=en&&!en.hidden;if(!run)pressed=0;h.classList.toggle('off',!!(end||(run&&pressed)));var tx=run?'스페이스바를 눌러 젤리를 쌓아보세요':R.classList.contains('ex-g')?'화살표를 눌러 장르를 골라볼까요?':'노래부터 골라볼까요?';if(h.textContent!==tx)h.textContent=tx;},200);})();</script>
