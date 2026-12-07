@@ -1700,3 +1700,9 @@ window.__exCar=function(on){R.classList.toggle('ex-g',!!on);if(on)render();else 
 html.ex #excar{display:none!important}
 html.ex.ex-g #exsel:not([hidden]){display:flex!important}</style>
 <style id="ex-v22">/* 12/7 v22: 콤보 아예 뺌 */#excb{display:none!important}</style>
+<style id="ex-v26">/* 12/7 v26: 세환 안내 한 줄 */#exhint{position:fixed;left:0;right:0;bottom:15vh;text-align:center;font-family:Pretendard,sans-serif;font-size:2.1vh;font-weight:500;letter-spacing:-.02em;color:#8A8A8A;z-index:9;pointer-events:none;transition:opacity .4s}#exhint.off{opacity:0}</style>
+<script>(function(){var h=document.createElement('div');h.id='exhint';h.textContent='스페이스바를 눌러 젤리를 쌓아보세요';document.body.appendChild(h);
+var R=document.documentElement,pressed=0;
+addEventListener('keydown',function(e){if(R.classList.contains('g-run')&&(e.code==='Space'||e.code==='Enter'))pressed=1;},true);
+addEventListener('pointerdown',function(){if(R.classList.contains('g-run'))pressed=1;},true);
+setInterval(function(){var run=R.classList.contains('g-run'),en=document.getElementById('gend'),end=en&&!en.hidden;if(!run)pressed=0;h.classList.toggle('off',!!(end||(run&&pressed)));},200);})();</script>
