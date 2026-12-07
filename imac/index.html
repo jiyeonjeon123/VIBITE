@@ -910,7 +910,7 @@ function chew(){if(!gRunning||!hover||ending||!AC)return;const t=AC.currentTime-
  if(window.__gForce!=null){const a=Math.abs(window.__gForce);kind=a<4?'h':a<8?'g':a<12?'b':'m';}else kind=ms<J_MS[0]?'h':ms<J_MS[1]?'g':ms<J_MS[2]?'b':'m';
  // 박을 놓쳐도 떨어뜨리지 않고 삐뚤게 얹음: 어긋난 만큼 옆으로 밀리고 기울어짐, 대신 점수가 적음
  lx=topX+sg*({h:0,g:.4,b:.8,m:1.2}[kind]);const tilt=0;
- if(act.length>=2){const o=act[0];if(o.stay)freeze(o);else{act=act.filter(a=>a!==o);removeJ(o);}}
+ while(act.length>=1){const o=act[0];if(o.stay&&!o.frozen)freeze(o);act=act.filter(a=>a!==o);if(!o.stay)removeJ(o);}
  const J=hover;hover=null;J.body.place(lx,towerTop+HOVER*.45,topZ,J.ry,tilt,-40);J.body.land=0;J.body.awake=true;J.body.still=0;W.bodies.push(J.body);act.push(J);
  J.kind=kind;J.dropTop=towerTop;J.dropT=performance.now();J.stay=true;J.checked=false;tries++;results.push(kind);J.ri=results.length-1;
  const late=off>0?'늦게':'일찍';
@@ -1043,7 +1043,7 @@ function eatBite(it,t,kind){
   eatFx(kind,base*mult());
   ui();if(tries>=GTOTAL)endT=performance.now()+1500;return;}
  const J=it.J,off=t-it.at,sg=Math.sign(off)||1,lx=topX+sg*({h:0,g:.6,b:1.2,m:1.8}[kind]),tilt=0;
- if(act.length>=2){const o=act[0];if(o.stay)freeze(o);else{act=act.filter(a=>a!==o);removeJ(o);}}
+ while(act.length>=1){const o=act[0];if(o.stay&&!o.frozen)freeze(o);act=act.filter(a=>a!==o);if(!o.stay)removeJ(o);}
  const y=towerTop+.6;J.body.place(lx,y,topZ,J.ry,tilt,0);J.body.land=0;J.body.awake=true;J.body.still=0;W.bodies.push(J.body);act.push(J);
  J.kind=kind;J.dropTop=towerTop;J.dropT=performance.now();J.stay=true;J.checked=false;tries++;results.push(kind);J.ri=results.length-1;
  it.st=1;it.t1=performance.now();it.top=y+12.5;it.lo=towerTop+12.5*(1-(kind==='h'?.46:kind==='g'?.4:.3));
