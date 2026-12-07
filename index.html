@@ -153,24 +153,20 @@ try{const ib=document.querySelector('#intro .ib');if(!ib||!ib.animate)return;
 </script>
 </div><!--/intro--><div class="app">
   <div class="stage" id="stage" aria-label="젤리 실험대. 젤리를 끌면 늘어나고 눌리며, 빈 곳을 끌면 시점이 돕니다."><div class="msg" id="msg" hidden></div></div>
-  <header class="mast"><div class="label">VIBITE · 젤리 연구 01</div><h1><svg class="logo" role="img" aria-label="VIBITE" viewBox="89.8 77.1 415.7 142" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M122.69,218.05l-32.87-140.88,23.62.05,22.1,103.46,22.45-103.33,23.63.05-33.59,140.71L122.69,218.05ZM190.99,77.43l22.78.05-.34,140.78-22.79-.05L190.99,77.43ZM303.72,116.96q-.05,18.88-17.93,28.71,21.4,9.22,21.35,31.51c-.06,22.29-15.85,41.27-41.87,41.19l-34.52-.05.35-140.81,31.9.08C288.5,77.64,303.77,91.94,303.72,116.96ZM282.93,115.57c0-2.64-.37-5.33-1.31-7.71-1.92-4.85-6.03-8.22-10.83-10.05-4.49-1.71-9.38-2.22-14.15-2.22-5.07,0-4.33,0-4.33,0l-.11,40.3h4.44c7.18,0,15.24-1.18,20.73-6.25,3-2.77,4.84-6.56,5.34-10.6C282.85,117.92,282.93,116.75,282.93,115.57ZM285.19,177.1c0-.96,0-21.64-26.13-21.64h-6.91l-.11,44.07h7.02C285.19,199.53,285.19,177.9,285.19,177.1ZM315.92,77.72l22.78.05-.34,140.81-22.79-.05L315.92,77.72ZM397.16,100.53l-.29,118.18-22.97-.05.31-118.18-24.94-.05.05-22.63,72.97.18-.05,22.63L397.16,100.53ZM505.4,219l-72.6-.18.34-140.81,67.6.18-.05,22.63-44.99-.13-.11,35.2,36.43.1-.05,22.79-36.43-.1-.08,37.56,49.99.13L505.4,219Z"/></svg><span>Gummy Study</span></h1><p id="sub">다섯 맛 젤리를 손끝으로 눌러 보는 작은 실험. 한 알은 지름 24 mm, 높이 12 mm.</p></header>
+  <header class="mast"><div class="label">VIBITE · 젤리 연구 01</div><h1><span>Gummy Study</span></h1><p id="sub">다섯 맛 젤리를 손끝으로 눌러 보는 작은 실험. 한 알은 지름 24 mm, 높이 12 mm.</p></header>
   <div class="status" id="status"><i></i><span>WEBGL · LIVE</span></div>
   <aside class="panel" aria-label="조작판">
-    <div class="ph"><b>시료</b><span id="fig">n° 1 / 1</span></div>
-    <div class="grp"><div class="gh"><span class="label">맛</span></div><div class="sw" id="sw"></div></div>
+    <div class="grp"><div class="sw" id="sw"></div></div>
     <div class="grp"><div class="step"><button type="button" id="one" aria-label="한 알 빼기">−</button><output id="cnt">1</output><button type="button" id="add" aria-label="한 알 더 놓기">+</button></div></div>
-    <div class="grp"><div class="gh"><span class="label">경도</span></div><div class="seg"><button type="button" id="h0">말랑</button><button type="button" id="h1">탱글</button><button type="button" id="h2">단단</button></div>
-      <div class="gh"><span class="label">단단함</span><output id="fv">0.50</output></div><input type="range" id="firm" min="0" max="1" step="0.01" value="0.5" aria-label="단단함"><div class="ends"><span>출렁출렁</span><span>단단</span></div>
-      <div class="gh"><span class="label">속 감쇠</span><output id="dv">0.60</output></div><input type="range" id="damp" min="0" max="1" step="0.01" value="0.6" aria-label="속 감쇠"><div class="ends"><span>오래 출렁</span><span>시럽처럼</span></div></div>
-    <div class="grp"><div class="gh"><span class="label">배경</span></div><div class="seg"><button type="button" id="bgw">화이트</button><button type="button" id="bgl">라이트박스</button><button type="button" id="bgb">블랙</button></div></div>
-    <div class="grp"><div class="gh"><span class="label">겉면</span></div><label class="ck"><input type="checkbox" id="sugar">신맛</label></div>
-    <div class="grp"><div class="bt"><button type="button" id="wob">톡 치기</button><button type="button" id="rst">처음 모양으로</button><button type="button" id="rvw">시점 처음으로</button><button type="button" id="drop">다시 떨어뜨리기</button></div>
-      <div class="cks"><label class="ck"><input type="checkbox" id="slow">¼ 속도</label><label class="ck"><input type="checkbox" id="mesh">메시 보기</label></div>
-      <button type="button" class="wide" id="pause">멈춤</button></div>
+    <div class="grp"><div class="gh"><span class="label">경도</span></div><div class="seg"><button type="button" id="h0">말랑</button><button type="button" id="h1">탱글</button><button type="button" id="h2">쫄깃</button></div>
+      <div class="gh"><span class="label">쫄깃함</span><output id="fv">0.50</output></div><input type="range" id="firm" min="0" max="1" step="0.01" value="0.5" aria-label="쫄깃함"><div class="ends"><span>출렁출렁</span><span>쫄깃</span></div></div>
+    <div class="grp"><div class="gh"><span class="label">배경</span></div><div class="seg" style="grid-template-columns:1fr 1fr"><button type="button" id="bgw">화이트</button><button type="button" id="bgb">블랙</button></div></div>
+    <div class="grp"><label class="ck"><input type="checkbox" id="sugar">신맛</label></div>
+    <div class="grp"><button type="button" class="wide" id="rst" >다시하기</button></div>
     <details class="notes"><summary><span class="label">실험 노트</span></summary><div class="body">
     <h3>사면체로 만든 몸</h3><p>젤리 한 알은 실제 몰드 모델을 1.5 mm 격자로 채운 입자 <span class="num" id="np">–</span>개, 사면체 <span class="num" id="nt">–</span>개예요. 1/60초를 열 번 나눠 XPBD로 풀고, 사면체마다 부피를 지켜서 눌린 만큼 옆으로 불룩해져요.</p>
     <h3>매끈한 겉면</h3><p>보이는 겉면은 4만 2천 개 삼각형이에요. 입자가 움직인 만큼을 이웃끼리 한 번 더 고르게 펴서 겉면에 옮기기 때문에 많이 당겨도 각이 지지 않아요.</p>
-    <h3>빛이 지나가는 길</h3><p>젤리 뒷면까지 거리를 재서 두꺼운 곳은 진하게, 얇은 가장자리는 밝게 비쳐요. 단단할수록 속이 조금 탁해지고 광이 넓게 퍼지고, 말랑할수록 젖은 듯 맑게 반짝여요. 속의 작은 기포도 젤리와 같이 움직여요.</p>
+    <h3>빛이 지나가는 길</h3><p>젤리 뒷면까지 거리를 재서 두꺼운 곳은 진하게, 얇은 가장자리는 밝게 비쳐요. 쫄깃할수록 속이 조금 탁해지고 광이 넓게 퍼지고, 말랑할수록 젖은 듯 맑게 반짝여요. 속의 작은 기포도 젤리와 같이 움직여요.</p>
     <h3>여러 알</h3><p>최대 다섯 알까지 놓을 수 있어요. 알끼리는 서로 밀어내고 통과하지 않으며, 가만히 있는 알은 계산을 쉬었다가 건드리면 다시 움직여요.</p>
   </div></details>
   </aside>
@@ -544,36 +540,29 @@ function frameAll(){if(!Js.length)return;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(c
  const sp=Math.max(x1-x0,z1-z0);frameTo={tx:(x0+x1)/2,tz:(z0+z1)/2,r:Math.min(260,Math.max(100,100*(sp+30)/30)),t:0};}
 function refresh(){$('cnt').textContent=Js.length;$('add').disabled=Js.length>=MAXJ;$('one').disabled=Js.length<2;
  const fi=focus?FL[focus.k]:FL[0];[...$('sw').children].forEach((b,i)=>b.setAttribute('aria-pressed',!!focus&&i===focus.k));
- $('fig').textContent='n° '+(Js.indexOf(focus)+1)+' / '+Js.length;
  let P=0,Tt=0;for(const J of Js){P+=J.body.n;Tt+=J.body.m;}$('rn').textContent=P.toLocaleString();if(focus){$('np').textContent=focus.body.n.toLocaleString();$('nt').textContent=focus.body.m.toLocaleString();}}
 // 맛 고르기: 고른 알 자리로 새 알이 위에서 떨어짐
 function setFlavor(k){let x=0,z=0,ry=0;if(focus){[x,z,ry]=focus.body.home;removeJ(focus);}addJ(k,x,z,ry,true);refresh();try{localStorage.setItem('vgs-f',k)}catch(e){}}
 FL.forEach((f,k)=>{const b=document.createElement('button');b.type='button';b.id='fl'+k;const C=colorsOf(k),dk=new THREE.Color(f.c).multiplyScalar(.72);
- b.innerHTML='<span class="chip" style="background:'+f.c+'"></span><em>'+f.n.split(' ')[1]+'</em>';b.title=f.n;b.setAttribute('aria-label',f.n);b.onclick=()=>setFlavor(k);$('sw').appendChild(b);});
+ b.innerHTML='<span class="chip" style="background:'+(f.b||f.c)+'"></span><em>'+f.v+'</em>';b.title=f.n;b.setAttribute('aria-label',f.n);b.onclick=()=>setFlavor(k);$('sw').appendChild(b);});
 window.__setF=setFlavor;window.__view=view;$('add').onclick=()=>{if(Js.length>=MAXJ)return;const s=freeSpot();if(!s)return;addJ(focus?focus.k:0,s[0],s[1],Math.random()*Math.PI*2,true);frameAll();refresh();};
 $('one').onclick=()=>{if(Js.length<2)return;removeJ(Js[Js.length-1]);frameAll();refresh();};
 function syncHard(){const near=HARD.findIndex(h=>Math.abs(h.f-firm)<.02&&Math.abs(h.d-damp)<.02);for(let i=0;i<3;i++)$('h'+i).setAttribute('aria-pressed',i===near);
- $('fv').textContent=firm.toFixed(2);$('dv').textContent=damp.toFixed(2);$('firm').value=firm;$('damp').value=damp;SHU.uFirm.value=firm;for(const J of Js){J.body.firm=firm;J.body.damp=damp;J.body.awake=true;J.body.still=0;}}
+ $('fv').textContent=firm.toFixed(2);$('firm').value=firm;SHU.uFirm.value=firm;for(const J of Js){J.body.firm=firm;J.body.damp=damp;J.body.awake=true;J.body.still=0;}}
 for(let i=0;i<3;i++)$('h'+i).onclick=()=>{firm=HARD[i].f;damp=HARD[i].d;syncHard();Js.forEach(J=>J.body.wobble());};
-$('firm').oninput=e=>{firm=+e.target.value;syncHard();};$('damp').oninput=e=>{damp=+e.target.value;syncHard();};
+$('firm').oninput=e=>{firm=+e.target.value;syncHard();};
 // 배경: 화이트 · 하늘(#BAE4F7, 브랜드 하늘) · 블랙. 화면에 그 색이 그대로 나오도록 톤매핑을 거꾸로 계산해 넣음
 const untone=o=>{o=Math.pow(o,2.2);if(o<=.82)return o;const k=o-.82;return .82+k/Math.max(.05,1-3.2*k);};
 function setBg(md){const C={y:[1,0xF3/255,0x73/255],w:[1,1,1],s:[0xBA/255,0xE4/255,0xF7/255],b:[0,0x13/255,0x17/255]}[md]||[1,1,1];
  if(md==='w'){WALL.setRGB(1.3,1.3,1.3);TAB.setRGB(1.3,1.3,1.3);}else if(md==='l'){WALL.setRGB(1.3,1.3,1.3);TAB.setRGB(1.6,1.6,1.6);}else{WALL.setRGB(untone(C[0]),untone(C[1]),untone(C[2]));TAB.copy(WALL);}
  const d=md==='b';SHU.uDark.value=d?1:0;SHU.uBox.value=md==='l'?1:0;floorM.uniforms.uBox.value=md==='l'?1:0;lineM.color.set(d?0xffffff:0x001317);
  document.documentElement.classList.toggle('dark',d);document.documentElement.classList.toggle('sky',md==='s');
- for(const [id,m] of [['bgw','w'],['bgl','l'],['bgb','b']])$(id).setAttribute('aria-pressed',md===m);try{localStorage.setItem('vgs-bg',md)}catch(e){}}
-window.__setBg=setBg;$('bgw').onclick=()=>setBg('w');$('bgl').onclick=()=>setBg('l');$('bgb').onclick=()=>setBg('b');
-{let md='w';try{md=localStorage.getItem('vgs-bg')||'w'}catch(e){}setBg(['w','l','b'].includes(md)?md:'w');}
+ for(const [id,m] of [['bgw','w'],['bgb','b']])$(id).setAttribute('aria-pressed',md===m);try{localStorage.setItem('vgs-bg',md)}catch(e){}}
+window.__setBg=setBg;$('bgw').onclick=()=>setBg('w');$('bgb').onclick=()=>setBg('b');
+{let md='w';try{md=localStorage.getItem('vgs-bg')||'w'}catch(e){}setBg(['w','b'].includes(md)?md:'w');}
 $('sugar').onchange=e=>{sugar=e.target.checked;SHU.uSugar.value=sugar?1:0;Js.forEach(J=>setSugarOn(J,sugar));};
-$('wob').onclick=()=>{Js.forEach(J=>J.body.wobble());if(paused)togglePause();};
-$('rst').onclick=()=>{for(const J of Js){const h=J.body.home;J.body.place(h[0],0,h[1],h[2],0,0);J.body.land=0;skin(J);}};
-$('drop').onclick=()=>{for(const J of Js){const h=J.body.home;J.body.place(h[0],DROP+Math.random()*15,h[1],h[2],(Math.random()-.5)*.24,-40);skin(J);}if(paused)togglePause();};
-$('rvw').onclick=()=>{Object.assign(view,VIEW0);frameAll();};
-$('slow').onchange=e=>{slow=e.target.checked;W.timeScale=slow?.25:1;};
-$('mesh').onchange=e=>{showMesh=e.target.checked;Js.forEach(J=>J.lines.visible=showMesh);};
-function togglePause(){paused=!paused;$('pause').textContent=paused?'계속':'멈춤';$('pause').setAttribute('aria-pressed',paused);}
-$('pause').onclick=togglePause;
+$('rst').onclick=()=>{for(const J of Js){const h=J.body.home;J.body.place(h[0],DROP+Math.random()*15,h[1],h[2],(Math.random()-.5)*.24,-40);J.body.land=0;skin(J);}if(paused)togglePause();Object.assign(view,VIEW0);frameAll();};
+function togglePause(){paused=!paused;}
 // 입력
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),plane=new THREE.Plane(),hitP=new THREE.Vector3();const ptrs=new Map();let mode=null,grabbed=null,lx=0,ly=0,pinch0=0,r0=0;
 function setNdc(e){const r=stage.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);}
@@ -907,8 +896,8 @@ document.getElementById('stage').addEventListener('pointerdown',()=>setTimeout(h
 (()=>{const $=i=>document.getElementById(i);const W=['월','화','수','목','금','토'];const D=[7,8,9,10,11,12];
 const nm=()=>($('iName').textContent||'').trim();let K='',saved=[];
 const slots=[];for(let h=10;h<20;h++)for(const m of [0,30])slots.push((h<10?'0':'')+h+':'+(m?'30':'00'));
-const ok12=s=>s<'18:00';
-const norm=a=>[...new Set(a)].filter(p=>{const [d,t]=p.split('|');return D.includes(+d)&&slots.includes(t)&&(+d!==12||ok12(t));}).sort((a,b)=>{const [d1,t1]=a.split('|'),[d2,t2]=b.split('|');return (+d1-+d2)||(t1<t2?-1:t1>t2?1:0);});
+const ok12=s=>s<'18:00';const blk=s=>s>='15:00'&&s<'17:00';
+const norm=a=>[...new Set(a)].filter(p=>{const [d,t]=p.split('|');return D.includes(+d)&&slots.includes(t)&&!(+d===11&&blk(t))&&(+d!==12||ok12(t));}).sort((a,b)=>{const [d1,t1]=a.split('|'),[d2,t2]=b.split('|');return (+d1-+d2)||(t1<t2?-1:t1>t2?1:0);});
 const load=()=>{const n=nm();K=n?'vb-visit3:'+n:'';saved=[];if(!n)return;try{const v=JSON.parse(localStorage.getItem(K)||'null');if(Array.isArray(v))saved=norm(v);else{const o=JSON.parse(localStorage.getItem('vb-visit2:'+n)||'null');if(o&&o.d&&o.t)saved=norm([o.d+'|'+o.t]);}}catch(e){}};load();
 let picks=[],day=7;
 // 12월 8일 (화) 15:00, 15:30 · 9일 (수) 11:00 ··· (4타임 이상은 세 개까지만)
@@ -923,7 +912,7 @@ function main(){const v=$('vdate');if(saved.length){v.textContent=short(saved);v
  const c=$('vcal');if(!c)return;if(saved.length){try{if(c.dataset.u)URL.revokeObjectURL(c.dataset.u);const u=URL.createObjectURL(new Blob([ics(saved)],{type:'text/calendar'}));c.dataset.u=u;c.href=u;}catch(e){}}else{c.href='invite.ics';}}
 function send(a){const u=window.VB_API;if(!u||!/^https:/.test(u))return;try{fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:nm(),picks:a,label:lab(a),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});}catch(e){}}
 function draw(){const vd=$('vd');vd.innerHTML='';D.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+W[i]+'</span><b>'+x+'</b>';b.setAttribute('aria-pressed',day===x);if(picks.some(p=>p.split('|')[0]==x))b.classList.add('has');b.onclick=()=>{hap();day=x;draw();};vd.appendChild(b);});
- const am=$('vam'),pm=$('vpm');am.innerHTML='';pm.innerHTML='';slots.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;const k=day+'|'+s;b.disabled=(day===12&&!ok12(s));b.setAttribute('aria-pressed',picks.includes(k));b.onclick=()=>{hap();picks=picks.includes(k)?picks.filter(p=>p!==k):norm(picks.concat(k));draw();};am.appendChild(b);});
+ const am=$('vam'),pm=$('vpm');am.innerHTML='';pm.innerHTML='';slots.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;const k=day+'|'+s;b.disabled=(day===11&&blk(s))||(day===12&&!ok12(s));b.setAttribute('aria-pressed',picks.includes(k));b.onclick=()=>{hap();picks=picks.includes(k)?picks.filter(p=>p!==k):norm(picks.concat(k));draw();};am.appendChild(b);});
  const ok=$('vok'),sum=$('vsum');sum.hidden=true;const same=picks.join()===saved.join();
  if(picks.length){ok.disabled=saved.length>0&&same;ok.textContent=saved.length?'수정하기':'등록하기';}
  else if(saved.length){ok.disabled=false;ok.textContent='일정 취소하기';}
