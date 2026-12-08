@@ -893,7 +893,7 @@ const $g=id=>document.getElementById(id);
 FL.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--c',f.c);b.setAttribute('aria-pressed',i===0);
  b.innerHTML=`<i class="dot"></i><span class="nm">${f.n}</span><span class="mt">${GMETA[i].g} · ♩${GMETA[i].bpm}</span>`;
  b.onclick=()=>{gk=i;[...$g('gpick').children].forEach((x,k)=>x.setAttribute('aria-pressed',k===i));};$g('gpick').appendChild(b);});
-function ui(){const bt=$g('gbt');bt.innerHTML='';for(let k=0;k<GTOTAL;k++){const i=document.createElement('i');if(results[k])i.className=results[k];else if(k===tries&&gRunning)i.className='c';bt.appendChild(i);}
+function ui(){const bt=$g('gbt');bt.innerHTML='';for(let k=0;k<0;k++){const i=document.createElement('i');if(results[k])i.className=results[k];else if(k===tries&&gRunning)i.className='c';bt.appendChild(i);}
  const L=FROZ.length+act.filter(J=>J.stay&&!J.gone).length;$g('gcn').textContent=L;$g('gcap').textContent=`(높이 ${((towerTop-PL.y)/10).toFixed(1)}cm · 점수 ${score.toLocaleString()} · 28알 중)`;$g('gst').textContent=`완벽 ${nP} · 좋아요 ${nG} · 아쉬워 ${nB} · 삐뚤 ${nM}`;$g('gsk').textContent=streak>=4?`콤보 ×${mult()}`:`연속 ${streak}`;$g('gpg').style.width=(tries/GTOTAL*100)+'%';}
 let jtm=0;function judge(a,b){const j=$g('gjd');j.innerHTML=`${a}<small>${b}</small>`;j.classList.add('on');clearTimeout(jtm);jtm=setTimeout(()=>j.classList.remove('on'),700);}
 function mult(){return streak>=16?4:streak>=8?3:streak>=4?2:1;}
@@ -1112,7 +1112,7 @@ gameTick=function(now){_bGT(now);document.documentElement.classList.toggle("g-ru
  if(!gRunning||RING||ending){tk.innerHTML='';return;}
  EH[tries]=towerTop;
  const avg=tries>2?Math.max(6,(EH[tries]-PL.y)/tries):11,cvr=R.domElement.getBoundingClientRect();let h='';
- for(let n=5;n<=GTOTAL;n+=5){const y=n<=tries&&EH[n]!=null?EH[n]:EH[tries]+(n-tries)*avg;const p=new THREE.Vector3(topX,y,topZ).project(cam);const sy=cvr.top+(-p.y*.5+.5)*cvr.height;
+ for(let n=5;n<=Math.min(GTOTAL,tries+10);n+=5){const y=n<=tries&&EH[n]!=null?EH[n]:EH[tries]+(n-tries)*avg;const p=new THREE.Vector3(topX,y,topZ).project(cam);const sy=cvr.top+(-p.y*.5+.5)*cvr.height;
   if(sy<cvr.top+150||sy>cvr.bottom-150)continue;h+=`<div style="transform:translateY(${sy.toFixed(1)}px)"><i></i>${n}층</div>`;}
  tk.innerHTML=h;};
 const _bF=finish;
@@ -1570,7 +1570,7 @@ html.ex .mc.hit video{box-shadow:0 0 0 .7vh var(--g-flav,#111)!important}
 </style>
 <script>
 (function(){function cap(){var a=document.querySelectorAll('body *');for(var i=0;i<a.length;i++){var e=a[i];if(e.tagName==='SCRIPT'||e.tagName==='STYLE')continue;var w=parseInt(getComputedStyle(e).fontWeight,10);if(w>600)e.style.setProperty('font-weight','600','important');}}
-cap();setInterval(cap,1500);})();
+cap();setTimeout(cap,2500);})();
 </script>
 <style id="ex-v9">
 /* 12/7 v9: 곡·장르 이름 = 누르는 버튼(검정 알약) */
