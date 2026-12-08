@@ -1000,7 +1000,7 @@ function gameTick(now){schedule();
  for(const J of Js){if(J===hover){J.mesh.rotation.z=0;continue;}const y=J.frozen?FROZ.find(f=>f.J===J)?.yb||0:J.body.c[1];J.mesh.rotation.z=-sway*Math.pow(Math.max(0,y)/H,1.4);}
  // 카메라: 위 숫자와 아래 버튼 사이 빈 칸(band)에 '떠 있는 알 + 꼭대기 몇 층'이 들어오게
  const cv=R.domElement.getBoundingClientRect(),Hh=cv.height||1,Ww=cv.width||1;
- let a=(document.getElementById('eatTop')||document.querySelector('.g-top')).getBoundingClientRect().bottom-cv.top+16,b=(document.getElementById('eatS')||$g('gbt')).getBoundingClientRect().top-cv.top-70;if(ending){if(gRunning){a=Hh*.14;b=Hh*.9;}else{a=Hh*.1;b=Hh*.6;}}
+ let a=(document.getElementById('eatTop')||document.querySelector('.g-top')).getBoundingClientRect().bottom-cv.top+16,b=(document.getElementById('eatS')||$g('gbt')).getBoundingClientRect().top-cv.top-70;if(ending){if(gRunning){a=Hh*.14;b=Hh*.9;}else{a=Hh*.15;b=Hh*.78;}}
  const bc=(a+b)/2,bh=Math.max(120,b-a),oy=Hh/2-bc;
  if(!cam.view||Math.abs(cam.view.offsetY-oy)>1||cam.view.fullHeight!==Hh||cam.view.fullWidth!==Ww){cam.setViewOffset(Ww,Hh,0,oy,Ww,Hh);}
  const LAYER=11,SHOW=4,top_=ending?towerTop+8:towerTop+HOVER+16,bot_=ending?-2:Math.max(-3,towerTop-SHOW*LAYER),span=top_-bot_;
