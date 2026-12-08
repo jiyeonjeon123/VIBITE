@@ -21,10 +21,10 @@ window.VB_makeArr=function(A,dest){
  const snare=(t,g)=>{noise(t,.16,{f:1800,type:'bandpass',g:g||.3,q:.8});tone(190,t,.08,{g:.1,r:.05})};
  const hat=(t,g,d)=>noise(t,d||.04,{f:7500,g:g||.07});
  const ride=(t,g)=>noise(t,.35,{f:5200,type:'bandpass',g:g||.05,q:3});
- const LEAD={original:{type:'triangle',g:.16},classical:{type:'triangle',g:.17,a:.01,r:.1},hiphop:{type:'square',g:.07,lp:1800},pop:{type:'square',g:.07,lp:2600},house:{type:'sawtooth',g:.07,lp:3000},jazz:{type:'triangle',g:.18},chip:{type:'square',g:.075,a:.003,r:.03}};
+ const LEAD={original:{type:'triangle',g:.16},classical:{type:'sine',g:.2,a:.035,r:.25,lp:2400},hiphop:{type:'square',g:.07,lp:1800},pop:{type:'square',g:.07,lp:2600},house:{type:'sawtooth',g:.07,lp:3000},jazz:{type:'triangle',g:.17,a:.012,r:.1,lp:2200},chip:{type:'square',g:.075,a:.003,r:.03}};
  const fit=(m,lo)=>{while(m<lo)m+=12;while(m>=lo+12)m-=12;return m};
  // S = {len, mel:[[박,midi,길이]], harm:[[베이스,[화음]]] (박마다)} · q = 곡 안 몇째 박(실수 아님) · t = 시작 시각
- return {beat(gid,S,q,t,spb){
+ let _H=null;const HALL=()=>{if(_H)return _H;const D=dest,g=A.createGain(),cv=A.createConvolver(),w=A.createGain(),n=Math.floor(A.sampleRate*2.4),ir=A.createBuffer(2,n,A.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2);}cv.buffer=ir;w.gain.value=.32;g.connect(D);g.connect(cv);cv.connect(w);w.connect(D);_H=g;return g};const pl=(f,t,g,d,ty)=>{const o=A.createOscillator(),v=A.createGain();o.type=ty||'sine';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.004);v.gain.exponentialRampToValueAtTime(.0008,t+(d||.7));o.connect(v);v.connect(dest);o.start(t);o.stop(t+(d||.7)+.05)};return {beat(gid,S,q,t,spb){const D0=dest;if(0)dest=HALL();try{this._b(gid,S,q,t,spb)}finally{dest=D0}},_b(gid,S,q,t,spb){
   const L=S.len||16,qq=((q%L)+L)%L,bar=qq%4,id=gid,sw=id==='jazz'?2/3:.5;
   const lay=0;
   for(const n of S.mel){if(n[0]<qq||n[0]>=qq+1)continue;let fr=n[0]-qq;if(Math.abs(fr-.5)<.01)fr=sw;tone(mf(n[1]),t+fr*spb+lay,Math.max(.08,n[2]*spb*(id==='classical'?1:id==='house'||id==='pop'?.6:.85)),LEAD[id])}
@@ -34,10 +34,15 @@ window.VB_makeArr=function(A,dest){
   const crash=(t,g)=>noise(t,1.1,{f:6000,type:'highpass',g:g||.09});
   const ph=qq%16,fill=ph>=15;if(id==='chip'){ /* 12/8 8비트(칩튠): 네모파 아르페지오·삼각파 베이스·짧은 노이즈 드럼 */const ck=(t,g)=>{const o=A.createOscillator(),v=A.createGain();o.type='triangle';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(40,t+.09);v.gain.setValueAtTime(g||.5,t);v.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(v);v.connect(dest);o.start(t);o.stop(t+.14)};if(bar===0||bar===2)ck(t);if(bar===2)ck(t+spb*.5,.35);if(bar===1||bar===3)noise(t,.09,{f:2500,type:'bandpass',g:.28,q:.4});for(let i=0;i<2;i++)noise(t+spb*(i+.5)/2,.025,{f:9000,g:.06});[0,.5].forEach((f,i)=>tone(mf(b2+(i?12:0)),t+f*spb,spb*.42,{type:'triangle',g:.2,a:.002,r:.03}));const ar=[cm[0]+12,cm[1%cm.length]+12,cm[2%cm.length]+12,cm[1%cm.length]+12];ar.forEach((m,i)=>tone(mf(m),t+i*spb/4,spb/4*.8,{type:'square',g:.028,a:.002,r:.02}));if(fill)for(let i=0;i<4;i++)noise(t+i*spb/4,.07,{f:2200+i*400,type:'bandpass',g:.16+i*.04,q:.5});if(ph===0)noise(t,.5,{f:7000,type:'highpass',g:.06});}
     // 4마디마다 마지막 박 = 필인, 첫 박 = 심벌
-  if(id==='classical'){if(bar%2===0)kick(t,.6);else kick(t,.22);const sw2=1+.6*Math.sin(Math.PI*(qq%8)/8); // 두 마디마다 부풀었다 가라앉기
-    if(bar%2===0){cm.forEach(m=>tone(mf(m-12),t,spb*2,{type:'sawtooth',g:.03*sw2,a:.3,r:.4,lp:1100}));tone(mf(b2),t,spb*2,{type:'sine',g:.14,a:.05,r:.2});}
-    [b2+12,cm[0],cm[cm.length-1],cm[1]||cm[0]].forEach((m,i)=>tone(mf(m+(i>1?12:0)),t+i*spb/4,spb/4,{g:.05*sw2}));
-    if(ph===0){noise(t,.6,{f:120,type:'lowpass',g:.5});tone(mf(b2-12),t,.6,{type:'sine',g:.35,r:.5});}}
+  if(id==='classical'){ /* v53 작은 실내악: 현악 패드 + 첼로 + 하프 아르페지오 + 팀파니, 홀 잔향 */
+    const two=Math.floor(qq/2)%2,sw2=1+.5*Math.sin(Math.PI*(qq%8)/8);
+    if(bar%2===0){pl(mf(b2-12),t,.34,.9);noise(t,.25,{f:160,type:'lowpass',g:.18});
+      cm.forEach(m=>[0].forEach(dt=>{const o=A.createOscillator(),v=A.createGain(),fl=A.createBiquadFilter();o.type='sawtooth';o.frequency.value=mf(m);o.detune.value=dt;fl.type='lowpass';fl.frequency.value=1300;o.connect(fl);fl.connect(v);v.connect(dest);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.022*sw2,t+spb*.7);v.gain.linearRampToValueAtTime(.016*sw2,t+spb*1.6);v.gain.linearRampToValueAtTime(0,t+spb*2.1);o.start(t);o.stop(t+spb*2.2);}));
+      tone(mf(b2),t,spb*2,{type:'sawtooth',g:.07,a:.09,r:.3,lp:480});}
+    const ar=[b2+12,cm[0],cm[1%cm.length],cm[2%cm.length],cm[0]+12,cm[1%cm.length]+12,cm[2%cm.length]+12,cm[1%cm.length]+12];
+    for(let i=0;i<2;i++){const k=(bar%2)*4+i*2+two;pl(mf(ar[k%8]),t+i*spb/2,.06,.5,'triangle');}
+    if(fill)for(let i=0;i<4;i++)pl(mf(ar[i*2]+12),t+i*spb/4,.05,.4,'triangle');
+    if(ph===0){noise(t,.9,{f:110,type:'lowpass',g:.45});pl(mf(b2-12),t,.4,1.4);}}
   if(id==='pop'){if(bar===0||bar===2)kick(t);if(bar===2)kick(t+spb/2,.6);if(bar===1||bar===3){snare(t);noise(t,.1,{f:1200,type:'bandpass',g:.18,q:.5});}
     for(let i=0;i<4;i++)hat(t+i*spb/4,i%2?.035:.06);
     [0,.5,.75].forEach(f=>tone(mf(f===.75?b2+12:b2),t+f*spb,spb*.22,{type:'square',g:.065,lp:700}));
@@ -56,10 +61,16 @@ window.VB_makeArr=function(A,dest){
     if(bar===0){const o=A.createOscillator(),v=A.createGain(),f0=mf(fit(root,28));o.type='sine';o.frequency.setValueAtTime(f0*1.5,t);o.frequency.exponentialRampToValueAtTime(f0,t+.06);v.gain.setValueAtTime(.4,t);v.gain.exponentialRampToValueAtTime(.001,t+spb*3.2);o.connect(v);v.connect(dest);o.start(t);o.stop(t+spb*3.3);}
     if(bar===0)cm.forEach(m=>tone(mf(m+12),t,spb*3.5,{type:'triangle',g:.03,a:.02,r:.8}));
     if(fill)for(let i=0;i<4;i++)snare(t+i*spb/4,.1+i*.06);}
-  if(id==='jazz'){ride(t,.06);ride(off,.04);if(bar===1||bar===3)hat(t,.05,.05);if(bar===0)kick(t,.3);
-    const walk=[b2,b2+4,b2+7,b2+11];tone(mf(walk[bar]),t,spb*.9,{type:'sine',g:.24,r:.12});
-    if(bar===1||bar===3)cm.forEach(m=>tone(mf(m),off,spb*.4,{g:.045}));if(bar===0)cm.forEach(m=>tone(mf(m),t+spb*sw,spb*.3,{g:.03}));
-    if(ph===0)crash(t,.05);if(fill){snare(t,.15);snare(t+spb*sw,.22);}}
+  if(id==='jazz'){ /* v53 피아노 트리오: 스윙 라이드, 브러시, 걷는 베이스(다음 화음 반음 접근), 7·9음 컴핑, 홀 잔향 */
+    ride(t,.055);if(bar===1||bar===3){ride(off,.04);hat(t,.045,.05);}
+    if(bar===0)kick(t,.22);
+    const nh=S.harm[(qq-bar+4)%L]||h,nr=fit(nh[0],36),alt=Math.floor(qq/4)%2;
+    const walk=alt?[b2,b2+2,b2+4,nr+1]:[b2,b2+4,b2+7,nr-1],bf=mf(walk[bar]);
+    tone(bf,t,spb*.9,{type:'sine',g:.24,r:.12});
+    const vo=[...cm,fit(root+14,62),fit(root+9,60)];
+    const comp=alt?[[0,0],[1,sw]]:[[1,sw],[3,0]];
+    for(const c of comp)if(c[0]===bar)vo.forEach(m=>tone(mf(m),t+spb*c[1],spb*.4,{g:.04}));
+    if(ph===15){snare(t,.14);snare(t+spb*sw,.2);}if(ph===0)crash(t,.04);}
  }};
 };
 </script>
@@ -1532,7 +1543,7 @@ setInterval(function(){var m=mode();el('exsel').hidden=m!=='sel';el('excnt').hid
 var UNL=0;function unlock(e){if(UNL||!e.isTrusted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();trackAC();var o=AC.createOscillator(),v=AC.createGain();v.gain.value=0;o.connect(v).connect(AC.destination);o.start();o.stop(AC.currentTime+.01);}catch(x){return}
  UNL=1;AC.resume().then(function(){if(mode()==='sel'&&!(e.code==='Space'||e.code==='Enter'))draw();});}
 ['pointerdown','keydown','touchstart'].forEach(function(t){addEventListener(t,unlock,true)});
-addEventListener('keydown',function(e){var m=mode();if(m==='run')return;
+addEventListener('keydown',function(e){if(window.__vbDemo&&e.isTrusted&&window.__exPoke){window.__exPoke(e);return;}/* 12/8 v53 대기 데모 중 누르면 데모 끝(전엔 고르기 단계에서 이 처리기가 먼저 먹어 데모가 계속됨) */var m=mode();if(m==='run')return;
  if(!e.isTrusted&&(e.code==='Space'||e.code==='Enter')){e.preventDefault();e.stopImmediatePropagation();return;}
  if(m==='end'){if((e.code==='Space'||e.code==='Enter')&&Date.now()-endAt>4000){e.preventDefault();e.stopImmediatePropagation();el('gend').hidden=true;step=0;draw();}
    else if(e.code==='ArrowLeft'||e.code==='ArrowRight'||e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();el('gend').hidden=true;step=0;draw();}return;}
@@ -1789,7 +1800,7 @@ function mode(){var en=document.getElementById('gend');return R.classList.contai
 function floor(){var f=document.getElementById('exf');return f?parseInt(f.textContent,10)||0:0;}
 function stopDemo(home){if(!window.__vbDemo)return;window.__vbDemo=0;window.__gForce=null;R.classList.remove('ex-demo');if(mode()==='run'&&window.__gEnd)window.__gEnd();if(home)setTimeout(function(){if(mode()!=='run'&&window.__exHome)window.__exHome();},1600);}
 function poke(e){if(!e.isTrusted)return;last=Date.now();if(window.__vbDemo){e.preventDefault();e.stopImmediatePropagation();stopDemo(true);}}
-['keydown','pointerdown'].forEach(function(t){addEventListener(t,poke,true);});
+['keydown','pointerdown'].forEach(function(t){addEventListener(t,poke,true);});window.__exPoke=poke;
 setInterval(function(){var m=mode(),now=Date.now();
  // ① 끝 화면 자동 처음으로
  if(m==='end'&&!window.__vbDemo){if(!endAt)endAt=now;var t=Math.max(endAt,last);var p=Math.min(1,(now-t)/END_MS);if(hb)hb.style.setProperty('--p',(1-p).toFixed(3));if(p>=1&&window.__exHome){window.__exHome();endAt=0;last=now;}}
@@ -1806,10 +1817,11 @@ setInterval(function(){var m=mode(),now=Date.now();
 })();</script>
 <style id="ex-v51">/* 12/8 v51 세환: 점수(+100) 대신 PERFECT·GREAT·GOOD·MISS, 끝에 판정 집계 / 가운데 박자 버튼 크게 */
 html.ex #eatAdd{display:none!important}
+html.ex #eatFx b,html.ex .fxw b,html.ex .rf-fx b,html.ex .rf-fxb b{display:none!important}/* v54 맞은 자리 +100 숫자도 끔 */
 .exbt .d{width:8vh!important;height:8vh!important}
 #exhint{bottom:21vh!important}
 #exjw{position:fixed;left:0;right:0;top:22vh;transform:translateY(-50%);text-align:center;font-family:Pretendard,sans-serif;font-size:4vh;line-height:1;font-weight:600;letter-spacing:-.02em;color:var(--g-flav,#111);z-index:9;pointer-events:none;opacity:0}
-#exjw{color:color-mix(in srgb,var(--g-flav,#FF2929) 55%,#000)!important;text-shadow:0 0 .4vh #fff,0 0 1.2vh #fff,0 0 2.4vh #fff}#exjw.m{color:#B5B5B5}
+#exjw{color:color-mix(in srgb,var(--g-flav,#FF2929) 55%,#000)!important;text-shadow:0 0 .4vh #fff,0 0 1.2vh #fff,0 0 2.4vh #fff}#exjw.m{color:#B5B5B5}#exjw small{display:block;margin-top:.9vh;font-size:1.7vh;font-weight:600;letter-spacing:-.02em}
 #exjw.on{animation:exjw .7s ease-out both}
 @keyframes exjw{0%{opacity:0;transform:translateY(-50%) scale(.7)}18%{opacity:1;transform:translateY(-50%) scale(1.06)}30%{transform:translateY(-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translateY(-50%) scale(1)}}
 html:not(.g-run) #exjw{display:none}
@@ -1820,13 +1832,13 @@ html.ex-end #extly{display:flex}
 <script>(function(){
 var R=document.documentElement,w=document.createElement('div');w.id='exjw';document.body.appendChild(w);
 var t=document.createElement('div');t.id='extly';document.body.appendChild(t);
-var C={P:0,G:0,O:0,M:0},N={P:'PERFECT',G:'GREAT',O:'GOOD',M:'MISS'},was='';
+var CB=0,C={P:0,G:0,O:0,M:0},N={P:'PERFECT',G:'GREAT',O:'GOOD',M:'MISS'},was='';
 function kind(s){if(/^완벽|^딱/.test(s))return'P';if(/^좋/.test(s))return'G';if(/^괜찮|^아쉬/.test(s))return'O';if(/^놓|^삐뚤/.test(s))return'M';return'';}
 function tally(){t.innerHTML=['P','G','O'].map(function(k){return '<span>'+N[k]+'<b>'+C[k]+'</b></span>'}).join('');}
 var j=document.getElementById('gjd');
-if(j)new MutationObserver(function(){if(!R.classList.contains('g-run')||R.classList.contains('g-end'))return;var k=kind((j.textContent||'').trim());if(!k)return;C[k]++;w.textContent=N[k];w.className=k==='M'?'m':'';void w.offsetWidth;w.classList.add('on');}).observe(j,{childList:true,characterData:true,subtree:true});
+if(j)new MutationObserver(function(){if(!R.classList.contains('g-run')||R.classList.contains('g-end'))return;var k=kind((j.textContent||'').trim());if(!k)return;C[k]++;CB=k==='M'?0:CB+1;w.innerHTML=N[k]+(CB>=2?'<small>'+CB+' COMBO</small>':'');w.className=k==='M'?'m':'';void w.offsetWidth;w.classList.add('on');}).observe(j,{childList:true,characterData:true,subtree:true});
 setInterval(function(){var en=document.getElementById('gend'),m=R.classList.contains('g-run')?'run':(en&&!en.hidden?'end':'sel');
- if(m==='run'&&was!=='run'){C={P:0,G:0,O:0,M:0};}
+ if(m==='run'&&was!=='run'){C={P:0,G:0,O:0,M:0};CB=0;}
  if(m==='end'&&was!=='end')tally();
  R.classList.toggle('ex-end',m==='end'&&!window.__vbDemo);was=m;},100);
 window.__exTally=function(){return C};
