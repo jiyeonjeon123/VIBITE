@@ -868,7 +868,7 @@ function envFn(x,i3,py){const px=x[i3],y=x[i3+1],pz=x[i3+2];let fl=0;
 function newJelly(){const J=makeJ(gk);J.body.env=envFn;J.ry=Math.random()*Math.PI*2;Js.push(J);jScene.add(J.mesh);lScene.add(J.lines);return J;}
 function freeze(J){const i=W.bodies.indexOf(J.body);if(i>=0)W.bodies.splice(i,1);J.body.fit();skin(J);const b=J.body.bbox();J.body.awake=false;J.wasAwake=false;J.frozen=true;
  if(!FROZ.length){axisX=J.body.c[0];axisZ=J.body.c[2];}
- FROZ.push({J,cx:J.body.c[0],cz:J.body.c[2],r:Math.max(J.body.shR,(b[3]-b[0]+b[5]-b[2])/4)*.95,yb:b[1],yt:b[4]-.9});act=act.filter(a=>a!==J);}
+ J.fzi=FROZ.length;FROZ.push({J,cx:J.body.c[0],cz:J.body.c[2],r:Math.max(J.body.shR,(b[3]-b[0]+b[5]-b[2])/4)*.95,yb:b[1],yt:b[4]-.9});act=act.filter(a=>a!==J);}
 function clearAll(){while(Js.length)removeJ(Js[0]);W.bodies.length=0;FROZ.length=0;act=[];hover=null;}
 function measure(){let best=-1,bx=0,bz=0;for(const J of Js){if(J===hover||!J.stay)continue;const b=J.frozen?null:J.body.bbox();const F=J.frozen?FROZ.find(f=>f.J===J):null;const top=F?F.yt:b[4]-.9;if(top>best){best=top;if(F){bx=F.cx;bz=F.cz;}else{J.body.fit();bx=J.body.c[0];bz=J.body.c[2];}}}
  if(best<0){towerTop=PL.y;topX=0;topZ=0;}else{towerTop=best;topX=bx;topZ=bz;}}
@@ -983,7 +983,7 @@ function gameTick(now){schedule();
    gd.classList.toggle('hit',Math.abs(moverX()-topX)<11);gd.classList.toggle('quiet',tries>=3);gd.hidden=false;}else gd.hidden=true;}
  measure();if(gRunning)mileCheck();
  // 탑 흔들림(굳은 알 전체를 바닥 기준으로 살짝 휘게)
- const k=reduceM?40:16,c=reduceM?10:2.2;swayV+=(-k*sway-c*swayV)/60;sway+=swayV/60;if(Math.abs(sway)<1e-4&&Math.abs(swayV)<1e-4){sway=0;swayV=0;}
+ sway=0;swayV=0;if(Math.abs(sway)<1e-4&&Math.abs(swayV)<1e-4){sway=0;swayV=0;}
  const H=Math.max(60,towerTop);
  for(const J of Js){if(J===hover){J.mesh.rotation.z=0;continue;}const y=J.frozen?FROZ.find(f=>f.J===J)?.yb||0:J.body.c[1];J.mesh.rotation.z=-sway*Math.pow(Math.max(0,y)/H,1.4);}
  // 카메라: 위 숫자와 아래 버튼 사이 빈 칸(band)에 '떠 있는 알 + 꼭대기 몇 층'이 들어오게
@@ -996,14 +996,14 @@ function gameTick(now){schedule();
  const wantR=Math.min(ending?900:260,Math.max(150,span/(2*tf*(bh/Hh))*1.15));
  const want=(top_+bot_)/2,ez=(a,b,k)=>Math.abs(b-a)<.01?b:a+(b-a)*k;const ek=ending?.035:.06;view.ty=ez(view.ty,want,ek);view.r=ez(view.r,wantR,ek);view.tx=ez(view.tx,topX*.6,.05);view.tz=ez(view.tz,topZ,.05);
  const vis=2*view.r*tf;
- for(const J of Js){const y=J.frozen?FROZ.find(f=>f.J===J).yt:J.body.c[1];J.cull=!ending&&y<view.ty-vis*(.5+oy/Hh)-14;}
+ for(const J of Js){const y=J.frozen?FROZ.find(f=>f.J===J).yt:J.body.c[1];J.cull=!ending&&(y<view.ty-vis*(.5+oy/Hh)-14||(J.frozen&&J.fzi!=null&&J.fzi<FROZ.length-9));}
  if(endT&&now>endT&&gRunning&&!ending){ending=now;document.documentElement.classList.add('g-end');hover=null;judge('다 씹었어요','');try{tone(AC.currentTime,523,.3,.15);tone(AC.currentTime+.15,784,.5,.15);}catch(e){}}
  if(ending&&now-ending>4200&&gRunning)finish();}
 // 처음 화면: 탑 몇 층 미리 (보기용)
 window.__demo=function(k,n){if(gRunning)return;clearAll();gk=k;document.documentElement.style.setProperty('--g-flav',FL[k].c);towerTop=PL.y;topX=0;topZ=0;for(let i=0;i<(n==null?4:n);i++){const J=newJelly();J.body.place((i%2?2:-1.5),towerTop,0,J.ry,0,0);J.body.land=0;skin(J);J.stay=true;if(n===1){J.body.place(0,towerTop,0,J.ry,0,0);W.bodies.push(J.body);J.body.awake=true;}else freeze(J);measure();}};window.__bop=function(a,sd){const J=Js[0];if(!J||gRunning||J.frozen)return;const B=J.body,x=B.x,v=B.v;let y0=1e9,y1=-1e9;for(let i=0;i<B.n;i++){const y=x[i*3+1];if(y<y0)y0=y;if(y>y1)y1=y;}const H=Math.max(1,y1-y0);for(let i=0;i<B.n;i++){const h=(x[i*3+1]-y0)/H;v[i*3+1]-=a*h*H*14;v[i*3]+=sd*a*h*h*H*6;}B.awake=true;B.still=0;};(function demo(){gk=0;towerTop=PL.y;for(let i=0;i<4;i++){const J=newJelly();J.body.place((i%2?2:-1.5),towerTop,0,J.ry,0,0);J.body.land=0;skin(J);J.stay=true;freeze(J);measure();}})();
 ui();requestAnimationFrame(frame);
 // 굳은 알 그림 재사용 열쇠: 카메라·흔들림·굳은 알 목록이 그대로면 같은 값
-window.__gKey=fz=>{if(ending||Math.abs(swayV)>2e-4||Math.abs(sway)>2e-3||FROZ.some(f=>f.J.snap))return null;const e=cam.matrixWorld.elements,p=cam.projectionMatrix.elements;return fz.length+'|'+WALL.r.toFixed(3)+'|'+[e[12],e[13],e[14],e[0],e[5],e[10],p[0],p[5],p[9]].map(v=>v.toFixed(2)).join(',');};
+window.__gKey=fz=>{if(Math.abs(swayV)>2e-4||Math.abs(sway)>2e-3||FROZ.some(f=>f.J.snap))return null;const e=cam.matrixWorld.elements,p=cam.projectionMatrix.elements;return fz.length+'|'+WALL.r.toFixed(3)+'|'+[e[12],e[13],e[14],e[0],e[5],e[10],p[0],p[5],p[9]].map(v=>v.toFixed(2)).join(',');};
 window.__g={debugEnd(n){for(let i=0;i<n;i++){const J=newJelly();J.body.place(topX+(i%3-1)*.8,towerTop,topZ,J.ry,0,0);J.body.land=0;skin(J);J.stay=true;J.kind='h';freeze(J);measure();results.push('h');nP++;score+=100;}tries=GTOTAL;if(hover){removeJ(hover);hover=null;}endT=performance.now()+300;},get hover(){return hover},moverX,chew,get topX(){return topX},get towerTop(){return towerTop},get Js(){return Js},get FROZ(){return FROZ},get act(){return act},get results(){return results},view};
 
 addEventListener('load',()=>{const mg=(location.hash||'').match(/g(\d)/);if(mg)GG=+mg[1];const m=(location.hash||'').match(/f(\d)/);if(m){const b=document.querySelectorAll('#gpick button')[+m[1]];b&&b.click();const pk=document.getElementById('gpick');if(pk)pk.style.display='none';const ey=document.querySelector('#gstart .g-eyebrow');if(ey)ey.textContent='오늘의 한 판 · '+(b?b.querySelector('.nm').textContent:'')+(GG>=0?' · '+VB_GENRES[GG].nm:'');}});
