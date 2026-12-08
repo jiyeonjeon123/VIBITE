@@ -883,7 +883,7 @@ const CH=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7
 const MEL=[62,64,62,64,67,67,69,67,69,71,69,67,64,62,64,67, 67,69,71,74,71,69,67,69,71,69,67,64,62,64,67,67];let melI=0;
 const WAVE=['triangle','sine','square','sawtooth','triangle'];
 function schedule(){if(!AC||!gRunning)return;while(nextBeat<AC.currentTime+.15){/* 12/8 v44 5층마다 8%씩 빨라짐(최대 1.5배), 마디 첫 박에서 박자 이어 붙임 */{const per=Math.max(1,Math.round(CHEW/beatInt));if(window.__BI0&&beatIdx>=COUNT&&beatIdx%4===0&&beatIdx%per===0){const f=Math.min(1.5,1+.08*Math.floor(tries/5)),nb=window.__BI0/f;if(Math.abs(nb-beatInt)>1e-4){CHEW*=nb/beatInt;beatInt=nb;songT0=nextBeat-beatIdx*nb;window.__spd=f;}}}const t=nextBeat,bar=Math.floor(beatIdx/4)%4,pos=beatIdx%4;
- if(beatIdx<COUNT){tone(t,beatIdx===COUNT-1?1320:880,.08,.14);const n=beatIdx;setTimeout(()=>{if(gRunning&&window.__cnt)window.__cnt(n);},Math.max(0,(t-AC.currentTime)*1000));setTimeout(()=>{if(gRunning)judge(['하나','둘','셋','꼭!'][n],'(박에 맞춰 준비)');},Math.max(0,(t-AC.currentTime)*1000));}
+ if(beatIdx<COUNT){tone(t,beatIdx===COUNT-1?1568:1047,.07,.07,'square');const n=beatIdx;setTimeout(()=>{if(gRunning&&window.__cnt)window.__cnt(n);},Math.max(0,(t-AC.currentTime)*1000));setTimeout(()=>{if(gRunning)judge(['하나','둘','셋','꼭!'][n],'(박에 맞춰 준비)');},Math.max(0,(t-AC.currentTime)*1000));}
  else if(SONGP&&GG>=0){ARRP.beat(VB_GENRES[GG].id,SONGP,beatIdx-COUNT,t,beatInt);}
  else{const m=MEL[melI++%MEL.length];tone(t,440*Math.pow(2,(m-69)/12),beatInt*.9,gk===2?.05:.1,WAVE[gk]);}
  if(!(SONGP&&GG>=0)||beatIdx<COUNT){kick(t,pos===0?1:.7);hat(t+beatInt/2,.16);}if(!(SONGP&&GG>=0)){const ch=CH[bar];tone(t,ch[pos%3]*2,.22,.12);if(pos===0)tone(t,ch[0]/2,.5,.18,'triangle');}nextBeat+=beatInt;beatIdx++;}}
@@ -1734,7 +1734,7 @@ window.__exBeat=function(){var c=cur();return start>0&&c>start;};window.__resetB
 #excn8.on{animation:excnt .55s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes excnt{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}45%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
 #exray{position:fixed;inset:-40vmax;z-index:7;pointer-events:none;opacity:0;mix-blend-mode:multiply;
- background:repeating-conic-gradient(from 0deg at 50% 50%,#FFD0D0 0 6deg,#fff 6deg 12deg,#FFF1B8 12deg 18deg,#fff 18deg 24deg,#DDF2B0 24deg 30deg,#fff 30deg 36deg,#E3D6FF 36deg 42deg,#fff 42deg 48deg,#FFD3EA 48deg 54deg,#fff 54deg 60deg);
+ background:repeating-conic-gradient(from 0deg at 50% 50%,color-mix(in srgb,var(--g-flav,#FF2929) 32%,#fff) 0 6deg,#fff 6deg 12deg);
  -webkit-mask:radial-gradient(circle at 50% 50%,transparent 0 6vh,#000 22vh,#000 45vh,transparent 75vh);mask:radial-gradient(circle at 50% 50%,transparent 0 6vh,#000 22vh,#000 45vh,transparent 75vh)}
 #exray.on{animation:exray 1.6s ease-out both}
 @keyframes exray{0%{opacity:0;transform:rotate(0) scale(.9)}18%{opacity:.9}100%{opacity:0;transform:rotate(20deg) scale(1.05)}}
@@ -1748,14 +1748,16 @@ var ray=document.createElement('div');ray.id='exray';document.body.appendChild(r
 var A=null;function ac(){try{A=A||new (window.AudioContext||window.webkitAudioContext)();if(A.state!=='running')A.resume();}catch(e){}return A;}
 ['pointerdown','keydown'].forEach(function(ev){addEventListener(ev,function(e){if(e.isTrusted)ac();},true);});
 function bell(t,f,l,v){var a=ac();if(!a)return;[[1,'triangle',v],[2,'sine',v*.35]].forEach(function(h){var o=a.createOscillator(),g=a.createGain();o.type=h[1];o.frequency.value=f*h[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(h[2],t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+l);o.connect(g).connect(a.destination);o.start(t);o.stop(t+l+.05);});}
+function blip(t,f,l,v){var a=ac();if(!a)return;var o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.045,t+.004);g.gain.setValueAtTime(v||.045,t+l*.7);g.gain.exponentialRampToValueAtTime(.0008,t+l);o.connect(g).connect(a.destination);o.start(t);o.stop(t+l+.03);}
+/* 12/8 v47 레퍼런스 소리 결: 네모파 짧은 블립. 5층 = 미-솔-도 휘릭, 신기록 = 더 높이, 끝 = 솔→라→도+솔 화음 */
 function chime(kind){var a=ac();if(!a)return;var t=a.currentTime+.03;
- if(kind==='mile'){[1047,1319,1568,2093].forEach(function(f,i){bell(t+i*.06,f,.35,.09)});bell(t+.26,3136,.5,.05);}
- else if(kind==='best'){[784,1047,1319,1568,2093].forEach(function(f,i){bell(t+i*.07,f,.4,.09)});[1047,1319,1568].forEach(function(f){bell(t+.36,f,1.2,.06)});[3136,2637,3520,4186].forEach(function(f,i){bell(t+.5+i*.11,f,.3,.04)});}
- else{[523,659,784].forEach(function(f,i){bell(t+i*.1,f,.3,.1)});[523,659,784,1047].forEach(function(f){bell(t+.3,f,1.1,.06)});bell(t+.55,2093,.5,.04);}}
+ if(kind==='mile'){[1319,1568,2093].forEach(function(f,i){blip(t+i*.06,f,.07)});}
+ else if(kind==='best'){[1319,1568,2093,2637,3136].forEach(function(f,i){blip(t+i*.06,f,.07,.04)});blip(t+.32,2093,.35,.035);}
+ else{blip(t,1568,.2);blip(t+.24,1760,.2);blip(t+.48,1047,.5,.04);blip(t+.48,1568,.5,.03);blip(t+.48,523,.5,.03);}}
 var cols=['#FF2929','#FCBD00','#89C400','#6F40CF','#C71C7C'];
 var star='<svg viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10C13 11 11 13 10 20C9 13 7 11 0 10C7 9 9 7 10 0Z" fill="C"/></svg>';
 function burst(n){ray.classList.remove('on');void ray.offsetWidth;ray.classList.add('on');
- for(var i=0;i<(n||10);i++){(function(i){setTimeout(function(){var s=document.createElement('div');s.className='exsp';var an=Math.random()*6.283,r=14+Math.random()*22;s.style.left='calc(50% + '+(Math.cos(an)*r)+'vh)';s.style.top='calc(50% + '+(Math.sin(an)*r*.8)+'vh)';var k=.6+Math.random()*.9;s.style.width=s.style.height=(2.4*k)+'vh';s.innerHTML=star.replace('C',cols[i%5]);document.body.appendChild(s);setTimeout(function(){s.remove()},1000);},i*45);})(i);}}
+ for(var i=0;i<(n||10);i++){(function(i){setTimeout(function(){var s=document.createElement('div');s.className='exsp';var an=Math.random()*6.283,r=14+Math.random()*22;s.style.left='calc(50% + '+(Math.cos(an)*r)+'vh)';s.style.top='calc(50% + '+(Math.sin(an)*r*.8)+'vh)';var k=.6+Math.random()*.9;s.style.width=s.style.height=(2.4*k)+'vh';s.innerHTML=star.replace('C',getComputedStyle(document.documentElement).getPropertyValue('--g-flav').trim()||'#FF2929');document.body.appendChild(s);setTimeout(function(){s.remove()},1000);},i*45);})(i);}}
 // 카운트: 게임 카운트인 박(window.__cnt) → 5 6 7 8
 window.__cnt=function(n){cnt.textContent=['5','6','7','8'][n]||'';cnt.classList.remove('on');void cnt.offsetWidth;cnt.classList.add('on');};
 // 5층마다 · 처음 신기록 넘을 때 · 끝
