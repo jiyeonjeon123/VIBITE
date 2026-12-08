@@ -1006,7 +1006,7 @@ function gameTick(now){schedule();
  const LAYER=11,SHOW=4,top_=ending?towerTop+8:towerTop+HOVER+16,bot_=ending?-2:Math.max(-3,towerTop-SHOW*LAYER),span=top_-bot_;
  const tf=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
  const wantR=Math.min(ending?6000:260,Math.max(150,span/(2*tf*(bh/Hh))*1.15));
- const want=(top_+bot_)/2,ez=(a,b,k)=>Math.abs(b-a)<.01?b:a+(b-a)*k;const ek=ending?.035:.06;view.ty=ez(view.ty,want,ek);view.r=ez(view.r,wantR,ek);view.tx=ez(view.tx,topX*.6,.05);view.tz=ez(view.tz,topZ,.05);
+ const want=(top_+bot_)/2,ez=(a,b,k)=>Math.abs(b-a)<.01?b:a+(b-a)*k;const ek=ending?.12:.06;view.ty=ez(view.ty,want,ek);view.r=ez(view.r,wantR,ek);view.tx=ez(view.tx,topX*.6,.05);view.tz=ez(view.tz,topZ,.05);
  const vis=2*view.r*tf;
  for(const J of Js){const y=J.frozen?FROZ.find(f=>f.J===J).yt:J.body.c[1];J.cull=(ending&&!gRunning&&J===hover)||!ending&&(y<view.ty-vis*(.5+oy/Hh)-14||(J.frozen&&J.fzi!=null&&J.fzi<FROZ.length-9));}
  if(endT&&now>endT&&gRunning&&!ending){ending=now;try{master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(0,AC.currentTime,.25);}catch(e){}document.documentElement.classList.add('g-end');hover=null;judge('다 씹었어요','');try{/* 12/8 v42 끝 소리는 전시판(exhibit)에서 */}catch(e){}}
