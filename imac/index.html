@@ -9,8 +9,7 @@ window.VB_GENRES=[
  {id:'pop',nm:'POP',bpm:120,feel:'상쾌하게',fl:2,c:'#FCC800',every:4},
  {id:'house',nm:'HOUSE',bpm:128,feel:'힘차게',fl:3,c:'#5CB531',every:4},
  {id:'hiphop',nm:'HIP-HOP',bpm:140,feel:'당당하게',fl:4,c:'#CF0066',every:4},
- {id:'jazz',nm:'JAZZ',bpm:160,feel:'따뜻하게',fl:0,c:'#FF0000',every:4},
- {id:'chip',nm:'8비트',bpm:132,feel:'신나게',fl:2,c:'#FCC800',every:4}];
+ {id:'jazz',nm:'JAZZ',bpm:160,feel:'따뜻하게',fl:0,c:'#FF0000',every:4}];
 window.VB_bpm=(g,S)=>g.bpm||Math.round((S&&S.bpm)||100);
 window.VB_every=(g,S)=>g.every||[1,2,4].find(n=>60/VB_bpm(g,S)*n>=1.25)||4;
 window.VB_makeArr=function(A,dest){
