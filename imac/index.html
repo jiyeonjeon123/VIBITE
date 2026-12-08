@@ -1949,8 +1949,8 @@ setInterval(function(){var m=mode(),g1=R.classList.contains('ex-g'),K=window.__e
  set('x5tr','h',m==='sel'?'<span class="a">BEST SCORE : '+b+'</span>':'<b>'+f+'</b><i>BEST SCORE '+Math.max(b,f)+'</i>');
  $('x5tr').classList.toggle('new',m!=='sel'&&isNew());
  var pb=$('x5pill').querySelector('b');
- if(m==='sel'){set('x5hint','t',g1?'좋아하는 장르를 골라주세요':'먼저 음악을 골라볼까요?');pb.textContent=g1?(GK[g.id]||g.nm):(S?S.name:'');}
- else if(m==='end'){set('x5hint','t',isNew()?'신기록이에요! 경품을 수령해주세요\n(부재시 지킴이에게 문의)':'멋진 기록이에요!');pb.textContent=f+'층';
+ if(m!=='end')window.__x5em=null;if(m==='sel'){set('x5hint','t',g1?'좋아하는 장르를 골라주세요':'먼저 음악을 골라볼까요?');pb.textContent=g1?(GK[g.id]||g.nm):(S?S.name:'');}
+ else if(m==='end'){set('x5hint','t',isNew()?'신기록이에요! 경품을 수령해주세요\n(부재시 지킴이에게 문의)':(window.__x5em||(window.__x5em=['멋진 기록이에요!','꼭꼭 잘 씹으셨어요!','리듬 감각이 좋으시네요!','한 번 더 하면 신기록일지도 몰라요!','와우! 대단한데요?'][Math.floor(Math.random()*5)])));pb.textContent=f+'층';
   var h2=$('exag2');if(h2)$('x5home').style.setProperty('--p',getComputedStyle(h2).getPropertyValue('--p')||0);}
  // 박자 원 크기: 옛 .r 의 --r 을 따라감
  if(bt){var r=bt.style.getPropertyValue('--r');if(r){var v=parseFloat(r);if(!isNaN(v))bt.style.setProperty('--rr',(15.74+(v-8.8)*1.0)+'vh');}}
