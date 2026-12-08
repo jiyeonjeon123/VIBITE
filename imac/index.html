@@ -882,7 +882,7 @@ function tone(t,fr,len,v,type){const o=AC.createOscillator(),g=AC.createGain();o
 const CH=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]];
 const MEL=[62,64,62,64,67,67,69,67,69,71,69,67,64,62,64,67, 67,69,71,74,71,69,67,69,71,69,67,64,62,64,67,67];let melI=0;
 const WAVE=['triangle','sine','square','sawtooth','triangle'];
-function schedule(){if(!AC||!gRunning)return;while(nextBeat<AC.currentTime+.15){const t=nextBeat,bar=Math.floor(beatIdx/4)%4,pos=beatIdx%4;
+function schedule(){if(!AC||!gRunning)return;while(nextBeat<AC.currentTime+.15){/* 12/8 v44 5층마다 8%씩 빨라짐(최대 1.5배), 마디 첫 박에서 박자 이어 붙임 */{const per=Math.max(1,Math.round(CHEW/beatInt));if(window.__BI0&&beatIdx>=COUNT&&beatIdx%4===0&&beatIdx%per===0){const f=Math.min(1.5,1+.08*Math.floor(tries/5)),nb=window.__BI0/f;if(Math.abs(nb-beatInt)>1e-4){CHEW*=nb/beatInt;beatInt=nb;songT0=nextBeat-beatIdx*nb;window.__spd=f;}}}const t=nextBeat,bar=Math.floor(beatIdx/4)%4,pos=beatIdx%4;
  if(beatIdx<COUNT){tone(t,beatIdx===COUNT-1?1320:880,.08,.14);const n=beatIdx;setTimeout(()=>{if(gRunning&&window.__cnt)window.__cnt(n);},Math.max(0,(t-AC.currentTime)*1000));setTimeout(()=>{if(gRunning)judge(['하나','둘','셋','꼭!'][n],'(박에 맞춰 준비)');},Math.max(0,(t-AC.currentTime)*1000));}
  else if(SONGP&&GG>=0){ARRP.beat(VB_GENRES[GG].id,SONGP,beatIdx-COUNT,t,beatInt);}
  else{const m=MEL[melI++%MEL.length];tone(t,440*Math.pow(2,(m-69)/12),beatInt*.9,gk===2?.05:.1,WAVE[gk]);}
@@ -901,7 +901,7 @@ function mult(){return streak>=16?4:streak>=8?3:streak>=4?2:1;}
 function gStart(){document.documentElement.classList.remove('g-end');setBg(window.VB_WHITE?'w':window.VB_DARK?'b':'w');lastBg=-1;audioInit();AC.resume&&AC.resume();const GV=GG>=0?VB_GENRES[GG]:null,M=GV?{g:GV.nm,bpm:VB_bpm(GV,SONGP)}:GMETA[gk];document.documentElement.style.setProperty('--g-flav',FL[gk].c);
  beatInt=60/M.bpm;CHEW=GV?beatInt*VB_every(GV,SONGP):beatInt*Math.max(1,Math.ceil(1.25/beatInt-.05));$g('gtr').innerHTML=GV&&SONGP?`<b>${SONGP.name}</b> · ${M.g}`:`<b>(01/03)</b> ${FL[gk].n} · ${M.g} · ♩${M.bpm}`;
  clearAll();tries=nP=nG=nB=nM=streak=pst=maxC=score=0;results=[];sway=swayV=0;towerTop=PL.y;topX=0;topZ=0;endT=0;ending=0;axisX=0;axisZ=0;view.yaw=-.35;melI=0;mileI=0;
- gRunning=true;songT0=AC.currentTime+.4;nextBeat=songT0;beatIdx=0;spawnHover();ui();$g('gstart').hidden=true;$g('gend').hidden=true;}
+ window.__BI0=beatInt;window.__spd=1;gRunning=true;songT0=AC.currentTime+.4;nextBeat=songT0;beatIdx=0;spawnHover();ui();$g('gstart').hidden=true;$g('gend').hidden=true;}
 function spawnHover(){hover=newJelly();hover.born=performance.now();placeHover(true);}
 function moverX(){const t=AC?AC.currentTime-songT0:0;return topX+(GAMP+Math.min(30,5*Math.floor(tries/3)))*Math.sin(Math.PI*t/CHEW);}
 let PB=0,PC=0;function placeHover(first){const x=gRunning?moverX():topX;hover.body.place(x,towerTop+HOVER+2.4*PB,topZ,hover.ry,0,0);hover.body.land=0;hover.body.awake=false;skin(hover);}
