@@ -893,7 +893,7 @@ function tone(t,fr,len,v,type){const o=AC.createOscillator(),g=AC.createGain();o
 const CH=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]];
 const MEL=[62,64,62,64,67,67,69,67,69,71,69,67,64,62,64,67, 67,69,71,74,71,69,67,69,71,69,67,64,62,64,67,67];let melI=0;
 const WAVE=['triangle','sine','square','sawtooth','triangle'];
-function schedule(){if(!AC||!gRunning)return;while(nextBeat<AC.currentTime+.15){/* 12/8 v50 5층마다 노래 8%씩 빨라짐(최대 1.5배) + 10층마다 씹는 간격 반(젤리 움직임 2배, 폭 .72배), 최소 .55초 */{if(window.__PER0&&window.__BI0&&beatIdx>=COUNT&&beatIdx%4===0&&beatIdx%window.__PER0===0){const f=Math.min(1.3,1+.05*Math.floor(tries/10))+(tries>=100?Math.min(.4,.05*(1+Math.floor((tries-100)/10))):0),nb=window.__BI0/f;if(Math.abs(nb-beatInt)>1e-4){beatInt=nb;songT0=nextBeat-beatIdx*nb;window.__spd=f;}let per=window.__PER0,k=1;for(let l=0;l<Math.floor(tries/20);l++){if(per%2===0&&beatInt*per/2>=.55){per/=2;k*=.72;}}CHEW=beatInt*per;window.__ampK=k;}}const t=nextBeat,bar=Math.floor(beatIdx/4)%4,pos=beatIdx%4;
+function schedule(){if(!AC||!gRunning)return;while(nextBeat<AC.currentTime+.15){/* 12/8 v50 5층마다 노래 8%씩 빨라짐(최대 1.5배) + 10층마다 씹는 간격 반(젤리 움직임 2배, 폭 .72배), 최소 .55초 */{if(window.__PER0&&window.__BI0&&beatIdx>=COUNT&&beatIdx%4===0&&beatIdx%window.__PER0===0){const f=Math.min(1.4,1+.06*Math.floor(tries/7))+(tries>=100?Math.min(.4,.05*(1+Math.floor((tries-100)/10))):0),nb=window.__BI0/f;if(Math.abs(nb-beatInt)>1e-4){beatInt=nb;songT0=nextBeat-beatIdx*nb;window.__spd=f;}let per=window.__PER0,k=1;for(let l=0;l<Math.floor(tries/15);l++){if(per%2===0&&beatInt*per/2>=.55){per/=2;k*=.72;}}CHEW=beatInt*per;window.__ampK=k;}}const t=nextBeat,bar=Math.floor(beatIdx/4)%4,pos=beatIdx%4;
  if(beatIdx<COUNT){tone(t,beatIdx===COUNT-1?784:523,.16,.11,'sine');const n=beatIdx;setTimeout(()=>{if(gRunning&&window.__cnt)window.__cnt(n);},Math.max(0,(t-AC.currentTime)*1000));setTimeout(()=>{if(gRunning&&0)judge(['하나','둘','셋','꼭!'][n],'(박에 맞춰 준비)');},Math.max(0,(t-AC.currentTime)*1000));}
  else if(SONGP&&GG>=0){ARRP.beat(VB_GENRES[GG].id,SONGP,beatIdx-COUNT,t,beatInt);}
  else{const m=MEL[melI++%MEL.length];tone(t,440*Math.pow(2,(m-69)/12),beatInt*.9,gk===2?.05:.1,WAVE[gk]);}
@@ -914,12 +914,12 @@ function gStart(){document.documentElement.classList.remove('g-end');setBg(windo
  clearAll();tries=nP=nG=nB=nM=streak=pst=maxC=score=0;results=[];sway=swayV=0;towerTop=PL.y;topX=0;topZ=0;endT=0;ending=0;axisX=0;axisZ=0;view.yaw=-.35;melI=0;mileI=0;
  try{master.gain.cancelScheduledValues(AC.currentTime);master.gain.value=.55;}catch(e){}window.__PER0=Math.max(1,Math.round(CHEW/beatInt));window.__ampK=1;window.__BI0=beatInt;window.__spd=1;gRunning=true;songT0=AC.currentTime+.4;nextBeat=songT0;beatIdx=0;spawnHover();ui();$g('gstart').hidden=true;$g('gend').hidden=true;}
 function spawnHover(){hover=newJelly();hover.born=performance.now();placeHover(true);}
-function moverX(){const t=AC?AC.currentTime-songT0:0;return topX+(GAMP+Math.min(30,3*Math.floor(tries/5))+(tries>=100?Math.min(30,10+2*Math.floor((tries-100)/5)):0))*(window.__ampK||1)*Math.sin(Math.PI*t/CHEW);}
+function moverX(){const t=AC?AC.currentTime-songT0:0;return topX+(GAMP+Math.min(30,4*Math.floor(tries/4))+(tries>=100?Math.min(30,10+2*Math.floor((tries-100)/5)):0))*(window.__ampK||1)*Math.sin(Math.PI*t/CHEW);}
 let PB=0,PC=0;function placeHover(first){const x=gRunning?moverX():topX;hover.body.place(x,towerTop+HOVER+2.4*PB,topZ,hover.ry,0,0);hover.body.land=0;hover.body.awake=false;skin(hover);}
 function chew(){if(!gRunning||!hover||ending||!AC)return;const t=AC.currentTime-songT0;if(t<COUNT*beatInt-CHEW*.5)return;
  const sc=((t/CHEW)%1+1)%1*CHEW,off=sc<CHEW/2?sc:sc-CHEW,ms=Math.abs(off)*1000;
  const x=window.__gForce!=null?topX+window.__gForce:moverX(),dx=x-topX,sg=Math.sign(dx||off||1);let kind,lx;
- if(window.__gForce!=null){const a=Math.abs(window.__gForce);kind=a<4?'h':a<8?'g':a<12?'b':'m';}else {const _f=tries>=100?Math.max(.18,.26-.01*Math.floor((tries-100)/10)):Math.max(.55,1-.06*Math.floor(tries/5)),_c=CHEW*1000,_w=[Math.max(J_MS[0],_c*.18)*_f,Math.max(J_MS[1],_c*.3)*_f,Math.max(J_MS[2],_c*.42)*_f];kind=ms<_w[0]?'h':ms<_w[1]?'g':ms<_w[2]?'b':'m';}
+ if(window.__gForce!=null){const a=Math.abs(window.__gForce);kind=a<4?'h':a<8?'g':a<12?'b':'m';}else {const _f=tries>=100?Math.max(.18,.26-.01*Math.floor((tries-100)/10)):Math.max(.42,1-.08*Math.floor(tries/4)),_c=CHEW*1000,_w=[Math.max(J_MS[0],_c*.18)*_f,Math.max(J_MS[1],_c*.3)*_f,Math.max(J_MS[2],_c*.42)*_f];kind=ms<_w[0]?'h':ms<_w[1]?'g':ms<_w[2]?'b':'m';}
  // 박을 놓쳐도 떨어뜨리지 않고 삐뚤게 얹음: 어긋난 만큼 옆으로 밀리고 기울어짐, 대신 점수가 적음
  lx=topX+sg*({h:0,g:.4,b:.8,m:1.2}[kind]);const tilt=0;
  while(act.length>=1){const o=act[0];if(o.stay&&!o.frozen)freeze(o);act=act.filter(a=>a!==o);if(!o.stay)removeJ(o);}
